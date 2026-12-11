@@ -762,8 +762,7 @@ Contributions to this project are always welcomed. To ensure a smooth collaborat
 
 ### **Branching Strategy**
 
-- **`develop`**: This is the **development branch** where all new features and bug fixes should be merged. Always branch out from `develop` for your work.
-- **`main`**: This is the **release branch** containing production-ready code. Only merge into `main` after thorough testing and reviews.
+- **`main`**: The only long-lived branch. Branch out from `main` for your work and open a pull request back into `main`. Releases are tagged on `main`.
 
 ### **Using Issue Templates**
 
