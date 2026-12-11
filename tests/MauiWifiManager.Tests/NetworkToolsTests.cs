@@ -59,12 +59,25 @@ public class SweepHostTests
     }
 
     [Fact]
-    public void LargerSubnet_IsLimitedToSurroundingSlash24()
+    public void Slash22_CoversAllFourBlocks()
+    {
+        var hosts = NetworkTools.GetSweepHosts(IPAddress.Parse("172.17.18.200"), 22);
+
+        Assert.Equal(1021, hosts.Count);
+        Assert.Equal("172.17.16.1", hosts[0].ToString());
+        Assert.Equal("172.17.19.254", hosts[^1].ToString());
+        Assert.Contains(hosts, h => h.ToString() == "172.17.17.0");
+        Assert.DoesNotContain(hosts, h => h.ToString() == "172.17.18.200");
+    }
+
+    [Fact]
+    public void LargerSubnet_IsLimitedToSurroundingSlash22()
     {
         var hosts = NetworkTools.GetSweepHosts(IPAddress.Parse("10.1.2.3"), 8);
 
-        Assert.Equal(253, hosts.Count);
-        Assert.All(hosts, h => Assert.StartsWith("10.1.2.", h.ToString()));
+        Assert.Equal(1021, hosts.Count);
+        Assert.Equal("10.1.0.1", hosts[0].ToString());
+        Assert.Equal("10.1.3.254", hosts[^1].ToString());
     }
 
     [Fact]

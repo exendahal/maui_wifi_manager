@@ -344,7 +344,7 @@ namespace MauiWifiManager
                 })).ConfigureAwait(false);
 
                 var devices = await Task.WhenAll(found).ConfigureAwait(false);
-                var sorted = devices.OrderBy(d => IPAddress.Parse(d.IpAddress).GetAddressBytes()[3]).ToList();
+                var sorted = devices.OrderBy(d => System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(IPAddress.Parse(d.IpAddress).GetAddressBytes())).ToList();
                 return WifiManagerResponse<List<LanDevice>>.SuccessResponse(sorted, $"Found {sorted.Count} device(s) on {hosts.Count} addresses.");
             }
             catch (OperationCanceledException)
@@ -402,12 +402,12 @@ namespace MauiWifiManager
             string.Join('.', Enumerable.Reverse(address.GetAddressBytes())) + ".in-addr.arpa";
 
         /// <summary>
-        /// Every host address in the subnet. Subnets larger than /24 are limited to the /24 containing the
-        /// device, so a sweep stays at 254 pings. ponytail: widen with a smarter (ARP/mDNS-first) scan if needed.
+        /// Every host address in the subnet. Subnets larger than /22 are limited to the /22 containing the
+        /// device, so a sweep stays at 1,022 pings.
         /// </summary>
         internal static List<IPAddress> GetSweepHosts(IPAddress localAddress, int prefixLength)
         {
-            prefixLength = Math.Clamp(prefixLength, 24, 30);
+            prefixLength = Math.Clamp(prefixLength, 22, 30);
             uint ip = System.Buffers.Binary.BinaryPrimitives.ReadUInt32BigEndian(localAddress.GetAddressBytes());
             uint mask = uint.MaxValue << (32 - prefixLength);
             uint network = ip & mask;
