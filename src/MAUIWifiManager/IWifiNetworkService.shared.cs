@@ -266,7 +266,7 @@ namespace MauiWifiManager
             => Task.FromResult(NotSupported<List<HotspotClient>>(nameof(GetHotspotClientsAsync)));
 
         /// <summary>
-        /// Finds devices on the local network by pinging every address in the subnet (at most the /24 around this device),
+        /// Finds devices on the local network by pinging every address in the subnet (at most the /22 around this device),
         /// then looking up their host names. Devices that ignore ping are not found.
         /// </summary>
         Task<WifiManagerResponse<List<LanDevice>>> DiscoverDevicesAsync(CancellationToken cancellationToken = default)
