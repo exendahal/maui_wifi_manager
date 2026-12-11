@@ -28,7 +28,7 @@ jobs:
     runs-on: windows-latest
 
     permissions:
-      contents: read
+      contents: write
       id-token: write
 
     steps:
@@ -79,6 +79,11 @@ jobs:
       - name: Push
         run: dotnet nuget push "*.nupkg" -s https://api.nuget.org/v3/index.json -k ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate
 
+      - name: GitHub release
+        run: gh release create ${{ github.ref_name }} --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   # WifiManager.MacVendors targets .NET Standard 2.0 with no dependencies, so it needs no MAUI
   # workload and builds on Linux.
   release-macvendors:
@@ -86,7 +91,7 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: read
+      contents: write
       id-token: write
 
     steps:
@@ -128,3 +133,8 @@ jobs:
 
       - name: Push
         run: dotnet nuget push "*.nupkg" -s https://api.nuget.org/v3/index.json -k ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate
+
+      - name: GitHub release
+        run: gh release create ${{ github.ref_name }} --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
